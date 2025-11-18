@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Revalgo | Search Results</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="./assets/css/base.css" />
+    <link rel="stylesheet" href="./assets/css/table.css" />
+    <link rel="stylesheet" href="./assets/css/global-filters.css" />
+  </head>
+  <body>
+    <header class="navbar flex-between">
+      <a href="./dashboard.html" class="navbar-left">
+        <img
+          src="./assets/images/Login/Revalgo White Background.png"
+          alt=""
+          class="logo"
+        />
+      </a>
+      <div class="navbar-center">
+        <div class="search-bar flex-center">
+          <input
+            type="text"
+            placeholder="PO#, Order#, Quote#, Customer#/Name"
+          />
+          <img
+            src="./assets/images/Dashboard/Search icon.svg"
+            alt=""
+            class="search-icon"
+          />
+        </div>
+      </div>
+      <div class="navbar-right flex-between">
+        <button class="new-quote-btn">New Quote</button>
+        <i class="fa-solid fa-house icon"></i>
+        <i class="fa-solid fa-bell icon"></i>
+        <i class="fa-solid fa-gear icon"></i>
+        <div class="profile flex-center">
+          <div class="user flex-center">
+            <i class="fa-solid fa-user icon"></i>
+          </div>
+          <i class="fa-solid fa-caret-down"></i>
+        </div>
+      </div>
+      <div class="global-search-dropdown">
+        <h2 class="list-title">Customer Name</h2>
+        <ul class="global-search-list customer-list">
+          <li class="search-item">Item 1</li>
+          <li class="search-item">Item 1</li>
+          <li class="search-item">Item 1</li>
+        </ul>
+        <h2 class="list-title">Quote Id</h2>
+        <ul class="global-search-list quoteId-list">
+          <li class="search-item">Item 1</li>
+          <li class="search-item">Item 1</li>
+          <li class="search-item">Item 1</li>
+        </ul>
+        <h2 class="list-title">Purchase Order</h2>
+        <ul class="global-search-list po-list">
+          <li class="search-item">Item 1</li>
+          <li class="search-item">Item 1</li>
+          <li class="search-item">Item 1</li>
+        </ul>
+      </div>
+    </header>
+    <main>
+      <div class="search-results-info">
+        <h3 class="searched-item">
+          Search Results For <strong>"ACMEC ELECTRIC"</strong>
+        </h3>
+        <div class="actions-bar flex-between">
+          <div class="no-of-items">20 items</div>
+          <button class="refresh-btn flexbox">
+            <img src="./assets/images/Order Pad/Rotate icon.png" alt="" /><span
+              >Refresh</span
+            >
+          </button>
+        </div>
+      </div>
+      <div class="filters-table-container show">
+        <aside class="filters">
+          <div class="filter-header">
+            <h3>Filters</h3>
+            <button class="collapse-btn">
+              <img src="./assets/images/Dashboard/angle.svg" alt="" />
+            </button>
+          </div>
+
+          <ul class="filter-groups-list">
+            <li class="filter-group">
+              <div class="filter-title status-title">
+                <span><span class="accord-status">-</span> Status</span>
+                <div class="filter-actions">
+                  <button class="select-all">Select All</button> |
+                  <button class="clear-all">Clear All</button>
+                </div>
+              </div>
+              <div class="status-options filter-body">
+                <button class="status-btn" data-status="approved">
+                  Approved
+                </button>
+                <button class="status-btn" data-status="pending">
+                  Pending
+                </button>
+                <button class="status-btn" data-status="deleted">
+                  Deleted
+                </button>
+              </div>
+            </li>
+
+            <li class="filter-group customer-name">
+              <div class="filter-title">
+                <span class="accord-status">-</span> Customer Name
+              </div>
+              <div class="filter-body">
+                <div class="search-box">
+                  <input type="text" placeholder="Search by customer" />
+                  <button class="search-btn">
+                    <img
+                      src="./assets/images/Dashboard/Search icon.png"
+                      alt="search"
+                    />
+                  </button>
+                </div>
+                <div class="checkbox-list"></div>
+                <a href="#" class="see-more">See More</a>
+              </div>
+            </li>
+
+            <li class="filter-group">
+              <div class="filter-title">
+                <span class="accord-status">-</span> Date Range
+              </div>
+              <div class="date-range filter-body">
+                <div class="date-input">
+                  <label>Start Date</label>
+                  <input type="date" />
+                </div>
+                <div class="date-input">
+                  <label>End Date</label>
+                  <input type="date" />
+                </div>
+              </div>
+            </li>
+
+            <li class="filter-group">
+              <div class="filter-title">
+                <span class="accord-status">-</span> Mode Of Quotes
+              </div>
+              <div class="checkbox-list filter-body modes">
+                <label><input type="checkbox" data-mode="erp" /> ERP</label>
+                <label><input type="checkbox" data-mode="call" /> Call</label>
+                <label><input type="checkbox" data-mode="email" /> Email</label>
+              </div>
+            </li>
+          </ul>
+        </aside>
+        <section class="results-table">
+          <div class="table-search-bar flex-between">
+            <input type="text" placeholder="Search" />
+            <img
+              src="./assets/images/Dashboard/Search icon.png"
+              alt=""
+              class="search-icon"
+            />
+          </div>
+          <div class="top-filters-bar flex-between" style="display: none">
+            <ul class="filtered-chips flexbox"></ul>
+            <button class="clear-filter-btn">Clear All</button>
+          </div>
+          <div class="table-container">
+            <table class="quotes-table" cellspacing="2">
+              <thead>
+                <tr>
+                  <th>
+                    <div data-sort="quoteId">
+                      <span>Quote Id</span>
+                      <img
+                        src="./assets/images/Dashboard/Sort_icon.png"
+                        alt=""
+                        class="sort"
+                      />
+                    </div>
+                  </th>
+                  <th>
+                    <div data-sort="customerName">
+                      <span>Customer Name / Number</span>
+                      <img
+                        src="./assets/images/Dashboard/Sort_icon.png"
+                        alt=""
+                        class="sort"
+                      />
+                    </div>
+                  </th>
+                  <th>
+                    <div data-sort="receivedDate">
+                      <span>Received Date</span
+                      ><img
+                        src="./assets/images/Dashboard/Sort_icon.png"
+                        alt=""
+                        class="sort"
+                      />
+                    </div>
+                  </th>
+                  <th>
+                    <div data-sort="approvedDate">
+                      <span>Approved Date</span
+                      ><img
+                        src="./assets/images/Dashboard/Sort_icon.png"
+                        alt=""
+                        class="sort"
+                      />
+                    </div>
+                  </th>
+                  <th>
+                    <div data-sort="status">
+                      <span>Status</span
+                      ><img
+                        src="./assets/images/Dashboard/Sort_icon.png"
+                        alt=""
+                        class="sort"
+                      />
+                    </div>
+                  </th>
+                  <th>
+                    <div data-sort="totalLineNo">
+                      <span>Total Line No</span
+                      ><img
+                        src="./assets/images/Dashboard/Sort_icon.png"
+                        alt=""
+                        class="sort"
+                      />
+                    </div>
+                  </th>
+                  <th>
+                    <div data-sort="totalPrice">
+                      <span>Total Price</span
+                      ><img
+                        src="./assets/images/Dashboard/Sort_icon.png"
+                        alt=""
+                        class="sort"
+                      />
+                    </div>
+                  </th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="table-footer" aria-label="table controls">
+            <div class="entries-control flex-center">
+              <label for="entries-select">Show</label>
+              <select id="entries-select" class="entries-select">
+                <option value="10">10</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+              </select>
+              <span class="entries-label">entries</span>
+            </div>
+
+            <div class="table-info" aria-live="polite">
+              Showing 1 to 10 of 20 entries
+            </div>
+
+            <nav class="pagination-controls" aria-label="Pagination">
+              <button class="page-btn page-prev" aria-label="Previous page">
+                &laquo;
+              </button>
+              <ul class="pagination-list">
+                <li class="page-item active" data-page="1">1</li>
+                <li class="page-item" data-page="2">2</li>
+                <li class="page-item" data-page="3">3</li>
+                <li class="page-item" data-page="4">4</li>
+                <li class="page-item" data-page="5">5</li>
+                <li class="page-ellipsis">...</li>
+                <li class="page-item" data-page="20">20</li>
+              </ul>
+              <button class="page-btn page-next" aria-label="Next page">
+                &raquo;
+              </button>
+            </nav>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script src="./assets/js/globalFilters.js" type="module"></script>
+    <script src="./assets/js/tablePagination.js" type="module"></script>
+    <script src="./assets/js/globalSearch.js" type="module"></script>
+  </body>
+</html>

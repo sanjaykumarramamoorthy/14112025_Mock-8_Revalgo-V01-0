@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Revalgo | View Quote</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="./assets/css/base.css" />
+    <link rel="stylesheet" href="./assets/css/quote-view.css" />
+  </head>
+  <body>
+    <dialog class="undo-modal">
+      <h2 class="modal-title">
+        Are you sure you want to undo the deletion of this quote
+        <span id="undo-quote-id"></span> ?
+      </h2>
+      <div class="actions-btns flex-center">
+        <button class="yes-btn">Yes</button>
+        <button class="no-btn">No</button>
+      </div>
+    </dialog>
+    <dialog class="approve-quote-modal undo-modal">
+      <h2 class="modal-title">
+        Your Quote
+        <span id="undo-quote-id"></span> has been approved Successfully
+      </h2>
+      <div class="actions-btns flex-center">
+        <button class="no-btn">Ok</button>
+      </div>
+    </dialog>
+    <dialog class="approve-confirmation-modal undo-modal">
+      <h2 class="modal-title">
+        Are you sure you want to approve this Quote
+        <span id="undo-quote-id"></span> ?
+      </h2>
+      <div class="actions-btns flex-center">
+        <button class="approve-confirm-btn">Confirm</button>
+        <button class="no-btn">Cancel</button>
+      </div>
+    </dialog>
+    <header class="navbar flex-between">
+      <a href="./dashboard.html" class="navbar-left">
+        <img
+          src="./assets/images/Login/Revalgo White Background.png"
+          alt=""
+          class="logo"
+        />
+      </a>
+      <div class="navbar-center">
+        <div class="search-bar flex-center">
+          <input
+            type="text"
+            placeholder="PO#, Order#, Quote#, Customer#/Name"
+          />
+          <img
+            src="./assets/images/Dashboard/Search icon.svg"
+            alt=""
+            class="search-icon"
+          />
+        </div>
+      </div>
+      <div class="navbar-right flex-between">
+        <button class="new-quote-btn">New Quote</button>
+        <i class="fa-solid fa-house icon"></i>
+        <i class="fa-solid fa-bell icon"></i>
+        <i class="fa-solid fa-gear icon"></i>
+        <div class="profile flex-center">
+          <div class="user flex-center">
+            <i class="fa-solid fa-user icon"></i>
+          </div>
+          <i class="fa-solid fa-caret-down"></i>
+        </div>
+      </div>
+      <div class="global-search-dropdown">
+        <h2 class="list-title">Customer Name</h2>
+        <ul class="global-search-list customer-list">
+          <li class="search-item">Item 1</li>
+          <li class="search-item">Item 1</li>
+          <li class="search-item">Item 1</li>
+        </ul>
+        <h2 class="list-title">Quote Id</h2>
+        <ul class="global-search-list quoteId-list">
+          <li class="search-item">Item 1</li>
+          <li class="search-item">Item 1</li>
+          <li class="search-item">Item 1</li>
+        </ul>
+        <h2 class="list-title">Purchase Order</h2>
+        <ul class="global-search-list po-list">
+          <li class="search-item">Item 1</li>
+          <li class="search-item">Item 1</li>
+          <li class="search-item">Item 1</li>
+        </ul>
+      </div>
+    </header>
+    <main class="quote-view-page">
+      <div class="quote-header flex-between">
+        <h1 class="quote-id flexbox">
+          <a class="go-back-arrow" href="#">
+            <i class="fa-solid fa-arrow-left arrow-left"></i>
+          </a>
+          <span> #7DB38BFED</span>
+          <span class="status"></span>
+          <div class="undo-btn flexbox">
+            <img
+              src="./assets/images/Dashboard/Undo_icon.png"
+              alt=""
+              class="undo-icon"
+            />
+            <span>Undo</span>
+          </div>
+        </h1>
+        <div class="quote-actions">
+          <button class="add-note-btn">Add Note</button>
+          <button class="approve-quote-btn">Approve Quote</button>
+        </div>
+      </div>
+      <div class="quote-info-card">
+        <div class="info-block">
+          <span class="label">Bill To</span>
+          <span class="data">Astral India Pvt. Limited</span>
+          <span class="subtext"
+            >605 Knollwood Street, Brick,<br />NJ 08724</span
+          >
+        </div>
+
+        <div class="info-block">
+          <span class="label flexbox"
+            >Ship To
+            <span class="edit-icon"
+              ><img
+                src="./assets/images/Dashboard/Edit icon.png"
+                alt="" /></span
+          ></span>
+          <span class="data">Astral India Pvt. Limited</span>
+          <span class="subtext"
+            >605 Knollwood Street, Brick,<br />NJ 08724</span
+          >
+        </div>
+
+        <div class="info-block">
+          <span class="label flexbox"
+            >PO No
+            <span class="edit-icon"
+              ><img
+                src="./assets/images/Dashboard/Edit icon.png"
+                alt="" /></span></span
+          ><span class="data">-</span>
+        </div>
+        <div class="info-block">
+          <span class="label flexbox"
+            >Job No
+            <span class="edit-icon"
+              ><img
+                src="./assets/images/Dashboard/Edit icon.png"
+                alt="" /></span></span
+          ><span class="data">-</span>
+        </div>
+        <div class="info-block">
+          <span class="label flexbox"
+            >Buyer
+            <span class="edit-icon"
+              ><img
+                src="./assets/images/Dashboard/Edit icon.png"
+                alt="" /></span></span
+          ><span class="data">-</span>
+        </div>
+        <div class="info-block">
+          <span class="label flexbox"
+            >Delivery Date
+            <span class="edit-icon"
+              ><img
+                src="./assets/images/Dashboard/Edit icon.png"
+                alt="" /></span></span
+          ><span class="data">-</span>
+        </div>
+        <div class="info-block">
+          <span class="label"># Lines</span><span class="data">-</span>
+        </div>
+        <div class="info-block">
+          <span class="label">Total Price</span><span class="data">-</span>
+        </div>
+      </div>
+      <div class="main-content-section">
+        <section class="order-pad">
+          <div class="order-header flex-between">
+            <ul class="tabs flexbox">
+              <li class="tab-item quick-order active" data-target="quick-order">
+                Email
+              </li>
+              <li class="tab-item upload">Upload</li>
+            </ul>
+            <button class="expand-btn">
+              <img
+                src="./assets/images/Dashboard/Email pad_Expand_icon.png"
+                alt=""
+              />
+            </button>
+            <button class="order-pad-collapse-btn hide">
+              <img src="./assets/images/Order Pad/Collapse_icon.png" alt="" />
+            </button>
+          </div>
+          <div class="email-container show">
+            <h2 class="email-header">Quote test #6295478644</h2>
+            <p class="client-mail-id">Info@astral.com</p>
+            <div class="email-meta flex-between">
+              <p class="service-mail-id">To: &nbsp; Sales@revalgo.com</p>
+              <p class="sent-date">Wed 5/18/2022 4:41 PM</p>
+            </div>
+
+            <div class="attachments flexbox">
+              <button class="attachment flexbox">
+                <img
+                  src="./assets/images/Dashboard/JPG_icon.png"
+                  alt=""
+                  class="jpg-icon"
+                />
+                <span>Img23.jpg</span>
+                <img
+                  src="./assets/images/Dashboard/Download_icon.png"
+                  alt=""
+                  class="download-icon"
+                />
+              </button>
+              <button class="attachment flexbox">
+                <img
+                  src="./assets/images/Dashboard/JPG_icon.png"
+                  alt=""
+                  class="jpg-icon"
+                />
+                <span>Img23.jpg</span>
+                <img
+                  src="./assets/images/Dashboard/Download_icon.png"
+                  alt=""
+                  class="download-icon"
+                />
+              </button>
+            </div>
+            <div class="img-view">
+              <div class="img-header flex-between">
+                <span>Img23.jpg</span>
+                <div class="action-btns flexbox">
+                  <img
+                    src="./assets/images/Order Pad/info_added _icon.png"
+                    alt=""
+                    class="info-icon"
+                  />
+                  <img
+                    src="./assets/images/Order Pad/image_close icon.png"
+                    alt=""
+                    class="img-close-icon"
+                  />
+                </div>
+              </div>
+              <img
+                src="./assets/images/Order Pad/Email pad_aatchement img File.png"
+                alt=""
+                class="file-preview"
+              />
+            </div>
+            <div class="email-body">
+              <p>Hi,</p>
+              <p>Please find the order below:</p>
+              <ol class="prods-list">
+                <li>1 Inch PVC conduit</li>
+                <li>5 Inch Plastic Plain conduit</li>
+                <li>1-1/2 Aluminium conduit</li>
+                <li>2-1/2 Aluminium conduit</li>
+              </ol>
+              <p>King Regards,<br />Kevin.</p>
+            </div>
+            <!-- <table class="quick-order-table">
+              <thead>
+                <tr>
+                  <th>Qty</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><input type="number" min="0" /></td>
+                  <td><input type="text" /></td>
+                </tr>
+                <tr>
+                  <td><input type="number" min="0" /></td>
+                  <td><input type="text" /></td>
+                </tr>
+                <tr>
+                  <td><input type="number" min="0" /></td>
+                  <td><input type="text" /></td>
+                </tr>
+                <tr>
+                  <td><input type="number" min="0" /></td>
+                  <td><input type="text" /></td>
+                </tr>
+                <tr>
+                  <td><input type="number" min="0" /></td>
+                  <td><input type="text" /></td>
+                </tr>
+                <tr>
+                  <td><input type="number" min="0" /></td>
+                  <td><input type="text" /></td>
+                </tr>
+                <tr>
+                  <td><input type="number" min="0" /></td>
+                  <td><input type="text" /></td>
+                </tr>
+                <tr>
+                  <td><input type="number" min="0" /></td>
+                  <td><input type="text" /></td>
+                </tr>
+              </tbody>
+            </table>
+            <button class="upload-btn">Upload</button> -->
+          </div>
+          <div class="upload-section">
+            <button class="select-files-btn">SELECT FILES</button>
+            <p class="files-supported">Files Supported: PDF, XLSX, Image</p>
+            <div class="uploaded-item">
+              <div class="file-info flexbox">
+                <img
+                  src="./assets/images/Create/emil pad_Pdf icon.png"
+                  alt=""
+                  class="file-icon"
+                />
+                <span>Client 123 Proposal.pdf (2.1 MB)</span>
+                <button class="file-delete-btn">
+                  <img
+                    src="./assets/images/Create/delete_icon.png"
+                    alt=""
+                    class="delete-icon"
+                  />
+                </button>
+              </div>
+              <div class="upload-status flexbox">
+                <img
+                  src="./assets/images/Create/Uploaded_icon.png"
+                  alt=""
+                  class="status-icon"
+                />
+                <p>
+                  <span style="color: rgb(1, 158, 1)">Uploaded</span> Client 123
+                  Proposal.pdf
+                </p>
+              </div>
+            </div>
+            <div class="uploaded-item">
+              <div class="file-info flexbox">
+                <img
+                  src="./assets/images/Create/emil pad_Pdf icon.png"
+                  alt=""
+                  class="file-icon"
+                />
+                <span>Client 123 Proposal.pdf (2.1 MB)</span>
+                <button class="file-delete-btn">
+                  <img
+                    src="./assets/images/Create/delete_icon.png"
+                    alt=""
+                    class="delete-icon"
+                  />
+                </button>
+              </div>
+              <div class="upload-status flexbox">
+                <img
+                  src="./assets/images/Create/Error_icon.png"
+                  alt=""
+                  class="status-icon"
+                />
+                <p>
+                  <span style="color: red">Error</span>: Format is not supported
+                </p>
+              </div>
+            </div>
+            <button class="upload-btn">Upload</button>
+          </div>
+          <button class="collapse-btn">
+            <img src="./assets/images/Dashboard/angle.svg" alt="" />
+          </button>
+        </section>
+        <section class="items-table-container">
+          <table class="items-table">
+            <thead>
+              <tr>
+                <th class="checkbox">
+                  <input type="checkbox" id="check-all" />
+                </th>
+                <th>Line No</th>
+                <th class="blue-th">Qty Requested</th>
+                <th>
+                  Requested / <span class="blue-th">Suggested Product</span>
+                </th>
+                <th>Score</th>
+                <th>Available Qty</th>
+                <th class="blue-th">Unit Cost</th>
+                <th class="blue-th">Margin</th>
+                <th>Selling Price</th>
+                <th>Total Cost</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="checkbox"><input type="checkbox" /></td>
+                <td>1</td>
+                <td><a href="#" class="qty-link">80</a></td>
+                <td>
+                  <div class="item-desc">Lorem ipsum dolor sit.</div>
+                  <div>
+                    <a href="#" class="product-id">ID143203670</a>
+                    <span class="tag">tyd14xlp6</span>
+                    <span class="brand">- Kanebridge</span>
+                  </div>
+                  <div class="text-muted">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                  </div>
+                </td>
+                <td>33</td>
+                <td>0</td>
+                <td class="money">$9.65</td>
+                <td class="percent">10%</td>
+                <td>$10.62</td>
+                <td class="bold">$8,100.25</td>
+              </tr>
+
+              <tr>
+                <td class="checkbox"><input type="checkbox" /></td>
+                <td>2</td>
+                <td><a href="#" class="qty-link">590</a></td>
+                <td>
+                  <div class="item-desc">Lorem ipsum dolor sit.</div>
+                  <div>
+                    <a href="#" class="product-id">ID14320</a>
+                    <span class="tag">tyd14xlp8</span>
+                    <span class="brand">- Kanebridge</span>
+                  </div>
+                  <div class="text-muted">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                  </div>
+                </td>
+                <td>100</td>
+                <td>200</td>
+                <td class="money">$88.78</td>
+                <td class="percent">0%</td>
+                <td>$88.78</td>
+                <td class="bold">$5,000</td>
+              </tr>
+
+              <tr>
+                <td class="checkbox"><input type="checkbox" /></td>
+                <td>3</td>
+                <td><a href="#" class="qty-link">55</a></td>
+                <td>
+                  <div class="item-desc">Lorem ipsum dolor sit.</div>
+                  <div>
+                    <a href="#" class="product-id">ID143203685</a>
+                    <span class="tag">tyd14xlp6</span>
+                    <span class="brand">- Kanebridge</span>
+                  </div>
+                  <div class="text-muted">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                  </div>
+                </td>
+                <td>20</td>
+                <td>160</td>
+                <td class="money">$63</td>
+                <td class="percent">10%</td>
+                <td>$69.29</td>
+                <td class="bold">$5,400</td>
+              </tr>
+
+              <tr>
+                <td class="checkbox"><input type="checkbox" /></td>
+                <td>4</td>
+                <td><a href="#" class="qty-link">75</a></td>
+                <td>
+                  <div class="item-desc">Lorem ipsum dolor sit.</div>
+                  <div>
+                    <a href="#" class="product-id">ID14320</a>
+                    <span class="tag">tyd14xlp8</span>
+                    <span class="brand">- Kanebridge</span>
+                  </div>
+                  <div class="text-muted">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                  </div>
+                </td>
+                <td>18</td>
+                <td>350</td>
+                <td class="money">$9.65</td>
+                <td class="percent">20%</td>
+                <td>$10.62</td>
+                <td class="bold">$9,000.64</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </main>
+    <script src="./assets/js/quotes.js" type="module"></script>
+    <script src="./assets/js/quoteView.js" type="module"></script>
+    <script>
+      const goBackBtn = document.querySelector(".go-back-arrow");
+      goBackBtn.addEventListener("click", () => window.history.back());
+    </script>
+    <script src="./assets/js/globalSearch.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Revalgo | Login</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="./assets/css/base.css" />
+    <link rel="stylesheet" href="./assets/css/index.css" />
+  </head>
+  <body>
+    <div class="bg">
+      <img
+        src="./assets/images/Login/Bg patterns.png"
+        alt=""
+        class="bg-absolute"
+      />
+      <img
+        src="./assets/images/Login/yellow circle_bg.svg"
+        alt=""
+        class="bg-circle yellow"
+      />
+      <img
+        src="./assets/images/Login/orange circle pattern_bg.svg"
+        alt=""
+        class="bg-circle orange"
+      />
+      <img
+        src="./assets/images/Login/left bottom corner pattern_bg.png"
+        alt=""
+        class="bg-diamonds left"
+      />
+      <img
+        src="./assets/images/Login/left bottom corner pattern_bg.png"
+        alt=""
+        class="bg-diamonds right"
+      />
+    </div>
+    <form class="login-card" action="/" method="post">
+      <div class="logo">
+        <img src="./assets/images/Login/Revalgo White Background.png" alt="" />
+      </div>
+      <br />
+      <h1 class="card-header">Welcome Back!</h1>
+      <div class="form-field flex-center">
+        <i class="fa-solid fa-user user-icon"></i>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          placeholder="Username"
+        />
+      </div>
+      <div class="form-field flex-center">
+        <i class="fa-solid fa-lock lock-icon"></i>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Password"
+        />
+      </div>
+      <div class="form-field flex-between remember-me">
+        <label for="remember-check">
+          <input type="checkbox" id="remember-check" name="remember-me" />
+          Remember me
+        </label>
+        <div class="forgot-password">Forgot Password ?</div>
+      </div>
+      <br />
+      <br />
+      <button type="submit" class="login-btn">Log In</button>
+      <br />
+      <span>Or</span>
+      <br />
+      <a href="#" class="login-with-microsoft">Login with Microsoft Account</a>
+    </form>
+  </body>
+</html>

@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Revalgo | Create Quote</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/modern-css-reset/dist/reset.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="./assets/css/base.css" />
+    <link rel="stylesheet" href="./assets/css/quote-view.css" />
+    <link rel="stylesheet" href="./assets/css/new-quote.css" />
+  </head>
+  <style>
+    .products-popover {
+      width: 380px;
+      border-radius: 5px;
+      padding: 0;
+      border: 1px solid #ddd;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      background: #fff;
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.2s ease;
+      position: fixed;
+      z-index: -1;
+      pointer-events: none;
+      transform: translateY(-10px);
+    }
+
+    .products-popover.active {
+      opacity: 1;
+      z-index: 999;
+      pointer-events: all;
+      transform: translateY(0);
+    }
+
+    .products-popover .header {
+      display: flex;
+      padding: 8px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .products-popover .search-input {
+      flex: 1;
+      padding: 4px 8px;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+      outline: none;
+    }
+
+    .products-popover .close-btn {
+      background: transparent;
+      border: none;
+      font-size: 16px;
+      margin-left: 8px;
+      cursor: pointer;
+    }
+
+    .products-popover .title {
+      margin-inline: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-block: 5px 0;
+      color: rgb(37, 37, 37);
+    }
+
+    .products-popover .list {
+      max-height: 240px;
+      overflow-y: auto;
+      list-style-type: none;
+      padding: 0;
+    }
+
+    .products-popover .item {
+      padding: 7px 10px;
+      border-bottom: 1px solid #f0f0f0;
+      cursor: pointer;
+    }
+
+    .products-popover .item:hover {
+      background: #f6faff;
+    }
+
+    .products-popover .id {
+      font-weight: 600;
+      margin: 0 0 4px;
+      display: flex;
+      align-items: center;
+      font-size: 12px;
+      gap: 8px;
+    }
+
+    .products-popover .prod-tag {
+      font-size: 9px;
+      padding: 2px 5px;
+      line-height: 1.4;
+      border-radius: 2px;
+      color: #fff;
+    }
+
+    .prod-tag.danger {
+      background: #d9534f;
+    }
+
+    .prod-tag.success {
+      background: #28a745;
+    }
+
+    .products-popover .score {
+      margin: 0;
+      font-size: 12px;
+      color: #666;
+    }
+
+    .products-popover .desc {
+      margin: 4px 0 0;
+      font-size: 11px;
+      color: #666;
+    }
+  </style>
+  <body>
+    <dialog class="sourcing-confirm-modal">
+      <h2 class="modal-title">
+        Do you want to confirm with <span class="prod-id"></span> Non Stock
+        Item?
+      </h2>
+      <div class="actions-btns flex-center">
+        <button class="yes-btn confirm-sourcing">Yes</button>
+        <button class="no-btn">No</button>
+      </div>
+    </dialog>
+    <dialog class="undo-quote-modal">
+      <h2 class="modal-title">
+        Are you sure, you want to undo this quote
+        <span id="undo-quote-id">#e70b6b</span> ?
+      </h2>
+      <div class="actions-btns flex-center">
+        <button class="undo-yes-btn">Yes</button>
+        <button class="undo-no-btn">No</button>
+      </div>
+    </dialog>
+    <div id="productPopover" class="products-popover">
+      <div class="header">
+        <input type="text" placeholder="Search" class="search-input" />
+        <button
+          class="close-btn"
+          popovertarget="productPopover"
+          popovertargetaction="hide"
+        >
+          ✕
+        </button>
+      </div>
+
+      <h3 class="title">Suggested Product</h3>
+
+      <ul class="list">
+        <li class="item">
+          <p class="id">ID14321 <span class="prod-tag danger">NS</span></p>
+          <p class="score">Score <b>90%</b></p>
+          <p class="desc">o-z/godney clip-on conduit body cover, 2in hub…</p>
+        </li>
+
+        <li class="item">
+          <p class="id">
+            SST 702-1-1/2-AL <span class="prod-tag success">S</span>
+          </p>
+          <p class="score">Score <b>90%</b></p>
+          <p class="desc">asg manufacturing 675a conduit hub, aluminium…</p>
+        </li>
+
+        <li class="item">
+          <p class="id">MID 496-7 <span class="prod-tag danger">NS</span></p>
+          <p class="score">Score <b>90%</b></p>
+          <p class="desc">asg manufacturing 675a conduit body cover…</p>
+        </li>
+
+        <li class="item">
+          <p class="id">GHT 882-4 <span class="prod-tag success">S</span></p>
+          <p class="score">Score <b>88%</b></p>
+          <p class="desc">
+            premium steel conduit hub, corrosion-resistant finish, 4in size…
+          </p>
+        </li>
+
+        <li class="item">
+          <p class="id">PLX 920-MR <span class="prod-tag danger">NS</span></p>
+          <p class="score">Score <b>92%</b></p>
+          <p class="desc">
+            polymer conduit body cover, medium-range, impact-safe material…
+          </p>
+        </li>
+      </ul>
+    </div>
+    <div class="add-note-popover" popover id="addNote">
+      <h2 class="note-header">Add Quote Note</h2>
+      <textarea class="note-desc" rows="6" cols="40"></textarea>
+      <div class="note-actions flexbox">
+        <button class="add-note-btn">Add</button
+        ><button class="cancel-add-note">Cancel</button>
+      </div>
+    </div>
+    <dialog class="delete-quote-modal">
+      <h2 class="modal-title">
+        Are you sure, you want to delete this quote
+        <span id="delete-quote-id"></span> ?
+      </h2>
+      <div class="actions-btns flex-center">
+        <button class="yes-btn">Yes</button>
+        <button class="no-btn">No</button>
+      </div>
+    </dialog>
+    <dialog class="approve-confirmation-modal undo-modal">
+      <h2 class="modal-title">
+        Are you sure you want to approve this Quote
+        <span id="undo-quote-id"></span> ?
+      </h2>
+      <div class="actions-btns flex-center">
+        <button class="approve-confirm-btn">Confirm</button>
+        <button class="no-btn">Cancel</button>
+      </div>
+    </dialog>
+    <dialog class="add-items-modal">
+      <div class="modal-header flex-between">
+        <h1>Add Item</h1>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <table class="modal-items-table">
+        <thead>
+          <tr>
+            <th class="blue-th">Qty Requested</th>
+            <th>Product ID</th>
+            <th>Score</th>
+            <th>Available Qty</th>
+            <th>Cost</th>
+            <th class="blue-th">Margin</th>
+            <th class="blue-th">Selling Price</th>
+            <th>Total Cost</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <td class="modal-qty-req">
+            <input type="number" class="num qty-req" name="" id="" value="10" />
+          </td>
+          <td>
+            <div class="prod-info flexbox">
+              <img
+                src="./assets/images/Order Pad/caret.svg"
+                class="open-suggested-modal"
+              />
+              <div class="modal-prod-id">ID4321</div>
+              <div class="modal-prod-desc">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+              </div>
+            </div>
+          </td>
+          <td class="modal-score">93%</td>
+          <td class="modal-available-qty">289</td>
+          <td>$ <span class="modal-cost">41.20</span></td>
+          <td class="modal-margin">
+            <input type="number" name="" class="num" id="" value="10" /> %
+          </td>
+          <td class="modal-selling-price">
+            $
+            <input type="number" class="num" name="" id="" value="40" />
+          </td>
+          <td class="modal-total-price">$ 400</td>
+          <td>
+            <img
+              src="./assets/images/Create/click here to add item_icon.png"
+              alt=""
+              class="modal-add-row-button"
+            />
+          </td>
+        </tbody>
+      </table>
+      <div class="action-btns flexbox">
+        <button class="add-item-btn">Add</button>
+        <button class="cancel-btn">Cancel</button>
+      </div>
+    </dialog>
+    <ul id="productsDropdown" class="products-dropdown">
+      <li class="dropdown-item" data-id="ID3456">
+        <p>Donec sed sapien sed nunc sagittis posuere.</p>
+      </li>
+
+      <li class="dropdown-item" data-id="ID6789">
+        <p>Lorem ipsum dolor duis eu risus nec justo porttitor fringilla.</p>
+      </li>
+
+      <li class="dropdown-item" data-id="ID5567">
+        <p>Vivamus eget magna ut risus imperdiet tincidunt.</p>
+      </li>
+
+      <li class="dropdown-item" data-id="ID9012">
+        <p>Integer posuere magna nec orci rhoncus cursus.</p>
+      </li>
+
+      <li class="dropdown-item" data-id="ID2233">
+        <p>Nullam varius elit a lectus porta fermentum.</p>
+      </li>
+
+      <li class="dropdown-item" data-id="ID7788">
+        <p>Etiam nec orci sed sem vestibulum imperdiet.</p>
+      </li>
+
+      <li class="dropdown-item" data-id="ID4321">
+        <p>Proin id felis ut orci varius vehicula.</p>
+      </li>
+    </ul>
+
+    <div id="deleteSelected" popover class="delete-selected-popover">
+      <h2 class="modal-header">Delete</h2>
+      <p class="modal-text">Are you sure want to delete the selected items ?</p>
+      <div class="actions-btns">
+        <button
+          class="yes-btn2"
+          popovertarget="deleteSelected"
+          popovertargetaction="hide"
+        >
+          Yes
+        </button>
+        <button
+          class="no-btn2"
+          popovertarget="deleteSelected"
+          popovertargetaction="hide"
+        >
+          No
+        </button>
+      </div>
+    </div>
+    <div id="deleteConfirm" popover class="delete-confirm-popover">
+      <h2 class="modal-header">Delete</h2>
+      <p class="modal-text">
+        Are you sure want to delete item <span class="line-no"></span> ?
+      </p>
+      <div class="actions-btns">
+        <button
+          class="yes-btn"
+          popovertarget="deleteConfirm"
+          popovertargetaction="hide"
+        >
+          Yes
+        </button>
+        <button
+          class="no-btn"
+          popovertarget="deleteConfirm"
+          popovertargetaction="hide"
+        >
+          No
+        </button>
+      </div>
+    </div>
+
+    <div class="suggested-prods-small" id="suggestedProdsSmall">
+      <div class="modal-header">
+        <h2>Suggested Product</h2>
+        <button class="expand-popover-btn">
+          <img
+            src="./assets/images/Dashboard/Email pad_Expand_icon.png"
+            alt=""
+          />
+        </button>
+      </div>
+      <input
+        type="text"
+        class="search-bar"
+        id="suggestedSmallSearch"
+        placeholder="Search"
+      />
+      <div class="product-list">
+        <div class="product-item">
+          <div class="product-title">
+            <span class="product-id">ID3456</span>
+            <span class="product-price">— $33.03</span>
+          </div>
+          <div class="product-meta">
+            <span>Available Qty <strong>372</strong></span>
+            <span>Score <strong>90%</strong></span>
+          </div>
+          <p class="product-desc">
+            Donec sed sapien sed nunc sagittis posuere.
+          </p>
+        </div>
+
+        <div class="product-item">
+          <div class="product-title">
+            <span class="product-id">ID6789</span>
+            <span class="product-price">— $29.99</span>
+          </div>
+          <div class="product-meta">
+            <span>Available Qty <strong>250</strong></span>
+            <span>Score <strong>87%</strong></span>
+          </div>
+          <p class="product-desc">
+            Lorem ipsum dolor duis eu risus nec justo porttitor fringilla.
+          </p>
+        </div>
+        <div class="product-item">
+          <div class="product-title">
+            <span class="product-id">ID5567</span>
+            <span class="product-price">— $37.50</span>
+          </div>
+          <div class="product-meta">
+            <span>Available Qty <strong>412</strong></span>
+            <span>Score <strong>88%</strong></span>
+          </div>
+          <p class="product-desc">
+            Vivamus eget magna ut risus imperdiet tincidunt.
+          </p>
+        </div>
+
+        <div class="product-item">
+          <div class="product-title">
+            <span class="product-id">ID9012</span>
+            <span class="product-price">— $26.45</span>
+          </div>
+          <div class="product-meta">
+            <span>Available Qty <strong>510</strong></span>
+            <span>Score <strong>84%</strong></span>
+          </div>
+          <p class="product-desc">
+            Integer posuere magna nec orci rhoncus cursus.
+          </p>
+        </div>
+
+        <div class="product-item">
+          <div class="product-title">
+            <span class="product-id">ID2233</span>
+            <span class="product-price">— $30.10</span>
+          </div>
+          <div class="product-meta">
+            <span>Available Qty <strong>318</strong></span>
+            <span>Score <strong>89%</strong></span>
+          </div>
+          <p class="product-desc">
+            Nullam varius elit a lectus porta fermentum.
+          </p>
+        </div>
+
+        <div class="product-item">
+          <div class="product-title">
+            <span class="product-id">ID7788</span>
+            <span class="product-price">— $34.75</span>
+          </div>
+          <div class="product-meta">
+            <span>Available Qty <strong>198</strong></span>
+            <span>Score <strong>92%</strong></span>
+          </div>
+          <p class="product-desc">
+            Etiam nec orci sed sem vestibulum imperdiet.
+          </p>
+        </div>
+
+        <div class="product-item">
+          <div class="product-title">
+            <span class="product-id">ID4321</span>
+            <span class="product-price">— $41.20</span>
+          </div>
+          <div class="product-meta">
+            <span>Available Qty <strong>289</strong></span>
+            <span>Score <strong>93%</strong></span>
+          </div>
+          <p class="product-desc">Proin id felis ut orci varius vehicula.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="suggestedProducts" popover class="suggested-popover">
+      <div class="modal-header">
+        <h2>Suggested Product</h2>
+        <button
+          class="close-btn"
+          popovertarget="suggestedProducts"
+          popovertargetaction="hide"
+        >
+          &times;
+        </button>
+      </div>
+
+      <input
+        type="text"
+        class="search-bar"
+        placeholder="Search"
+        id="suggestedExpandedSearch"
+      />
+
+      <div class="product-list">
+        <div class="product-item">
+          <div class="product-title">
+            <span class="product-id">ID3456</span>
+            <span class="product-price">— $33.03</span>
+          </div>
+          <div class="product-meta">
+            <span>Available Qty <strong>372</strong></span>
+            <span>Score <strong>90%</strong></span>
+          </div>
+          <p class="product-desc">
+            Donec sed sapien sed nunc sagittis posuere.
+          </p>
+        </div>
+
+        <div class="product-item">
+          <div class="product-title">
+            <span class="product-id">ID6789</span>
+            <span class="product-price">— $29.99</span>
+          </div>
+          <div class="product-meta">
+            <span>Available Qty <strong>250</strong></span>
+            <span>Score <strong>87%</strong></span>
+          </div>
+          <p class="product-desc">
+            Lorem ipsum dolor duis eu risus nec justo porttitor fringilla.
+          </p>
+        </div>
+        <div class="product-item">
+          <div class="product-title">
+            <span class="product-id">ID5567</span>
+            <span class="product-price">— $37.50</span>
+          </div>
+          <div class="product-meta">
+            <span>Available Qty <strong>412</strong></span>
+            <span>Score <strong>88%</strong></span>
+          </div>
+          <p class="product-desc">
+            Vivamus eget magna ut risus imperdiet tincidunt.
+          </p>
+        </div>
+
+        <div class="product-item">
+          <div class="product-title">
+            <span class="product-id">ID9012</span>
+            <span class="product-price">— $26.45</span>
+          </div>
+          <div class="product-meta">
+            <span>Available Qty <strong>510</strong></span>
+            <span>Score <strong>84%</strong></span>
+          </div>
+          <p class="product-desc">
+            Integer posuere magna nec orci rhoncus cursus.
+          </p>
+        </div>
+
+        <div class="product-item">
+          <div class="product-title">
+            <span class="product-id">ID2233</span>
+            <span class="product-price">— $30.10</span>
+          </div>
+          <div class="product-meta">
+            <span>Available Qty <strong>318</strong></span>
+            <span>Score <strong>89%</strong></span>
+          </div>
+          <p class="product-desc">
+            Nullam varius elit a lectus porta fermentum.
+          </p>
+        </div>
+
+        <div class="product-item">
+          <div class="product-title">
+            <span class="product-id">ID7788</span>
+            <span class="product-price">— $34.75</span>
+          </div>
+          <div class="product-meta">
+            <span>Available Qty <strong>198</strong></span>
+            <span>Score <strong>92%</strong></span>
+          </div>
+          <p class="product-desc">
+            Etiam nec orci sed sem vestibulum imperdiet.
+          </p>
+        </div>
+
+        <div class="product-item">
+          <div class="product-title">
+            <span class="product-id">ID4321</span>
+            <span class="product-price">— $41.20</span>
+          </div>
+          <div class="product-meta">
+            <span>Available Qty <strong>289</strong></span>
+            <span>Score <strong>93%</strong></span>
+          </div>
+          <p class="product-desc">Proin id felis ut orci varius vehicula.</p>
+        </div>
+      </div>
+    </div>
+    <header class="navbar flex-between">
+      <a href="./dashboard.html" class="navbar-left">
+        <img
+          src="./assets/images/Login/Revalgo White Background.png"
+          alt=""
+          class="logo"
+        />
+      </a>
+      <div class="navbar-center">
+        <div class="search-bar flex-center">
+          <input
+            type="text"
+            placeholder="PO#, Order#, Quote#, Customer#/Name"
+          />
+          <img
+            src="./assets/images/Dashboard/Search icon.svg"
+            alt=""
+            class="search-icon"
+          />
+        </div>
+      </div>
+      <div class="navbar-right flex-between">
+        <button class="new-quote-btn">New Quote</button>
+        <i class="fa-solid fa-house icon"></i>
+        <i class="fa-solid fa-bell icon"></i>
+        <i class="fa-solid fa-gear icon"></i>
+        <div class="profile flex-center">
+          <div class="user flex-center">
+            <i class="fa-solid fa-user icon"></i>
+          </div>
+          <i class="fa-solid fa-caret-down"></i>
+        </div>
+      </div>
+      <div class="global-search-dropdown">
+        <h2 class="list-title">Customer Name</h2>
+        <ul class="global-search-list customer-list">
+          <li class="search-item">Item 1</li>
+          <li class="search-item">Item 1</li>
+          <li class="search-item">Item 1</li>
+        </ul>
+        <h2 class="list-title">Quote Id</h2>
+        <ul class="global-search-list quoteId-list">
+          <li class="search-item">Item 1</li>
+          <li class="search-item">Item 1</li>
+          <li class="search-item">Item 1</li>
+        </ul>
+        <h2 class="list-title">Purchase Order</h2>
+        <ul class="global-search-list po-list">
+          <li class="search-item">Item 1</li>
+          <li class="search-item">Item 1</li>
+          <li class="search-item">Item 1</li>
+        </ul>
+      </div>
+    </header>
+    <main class="quote-view-page">
+      <div class="approve-quote-popover undo-modal" popover>
+        <h2 class="modal-title">
+          Your Quote
+          <span id="approve-quote-id"></span> has been approved Successfully
+        </h2>
+        <div class="actions-btns flex-center">
+          <button class="no-btn">Ok</button>
+        </div>
+      </div>
+      <div class="quote-header flex-between">
+        <div class="flexbox">
+          <div class="page-title flexbox">
+            <a class="go-back-arrow" href="#">
+              <i class="fa-solid fa-arrow-left arrow-left"></i>
+            </a>
+            <h1 style="margin-bottom: 0" class="quote-id">#7DB38BFED</h1>
+            <button class="quote-delete-btn">
+              <img src="./assets/images/Create/delete_icon.png" alt="" />
+            </button>
+            <span class="status"></span>
+            <button class="quote-undo-btn">
+              <img src="./assets/images/Dashboard/Undo_icon.png" alt="" />
+            </button>
+          </div>
+          <div class="undo-btn flexbox">
+            <img
+              src="./assets/images/Dashboard/Undo_icon.png"
+              alt=""
+              class="undo-icon"
+            />
+            <span>Undo</span>
+          </div>
+        </div>
+        <div class="quote-actions">
+          <button class="add-note-btn">Add Note</button>
+          <button class="approve-quote-btn">Approve Quote</button>
+        </div>
+      </div>
+      <div class="quote-info-card">
+        <div class="info-block">
+          <span class="label">Bill To</span>
+          <span class="data">Astral India Pvt. Limited</span>
+          <span class="subtext"
+            >605 Knollwood Street, Brick,<br />NJ 08724</span
+          >
+        </div>
+
+        <div class="info-block">
+          <span class="label flexbox"
+            >Ship To
+            <span class="edit-icon"
+              ><img
+                src="./assets/images/Dashboard/Edit icon.png"
+                alt="" /></span
+          ></span>
+          <span class="data">Astral India Pvt. Limited</span>
+          <span class="subtext"
+            >605 Knollwood Street, Brick,<br />NJ 08724</span
+          >
+        </div>
+
+        <div class="info-block">
+          <span class="label flexbox"
+            >PO No
+            <span class="edit-icon"
+              ><img
+                src="./assets/images/Dashboard/Edit icon.png"
+                alt="" /></span></span
+          ><span class="data">-</span>
+        </div>
+        <div class="info-block">
+          <span class="label flexbox"
+            >Job No
+            <span class="edit-icon"
+              ><img
+                src="./assets/images/Dashboard/Edit icon.png"
+                alt="" /></span></span
+          ><span class="data">-</span>
+        </div>
+        <div class="info-block">
+          <span class="label flexbox"
+            >Buyer
+            <span class="edit-icon"
+              ><img
+                src="./assets/images/Dashboard/Edit icon.png"
+                alt="" /></span></span
+          ><span class="data">-</span>
+        </div>
+        <div class="info-block">
+          <span class="label flexbox"
+            >Delivery Date
+            <span class="edit-icon"
+              ><img
+                src="./assets/images/Dashboard/Edit icon.png"
+                alt="" /></span></span
+          ><span class="data">-</span>
+        </div>
+        <div class="info-block">
+          <span class="label"># Lines</span><span class="data">-</span>
+        </div>
+        <div class="info-block">
+          <span class="label">Total Price</span><span class="data">-</span>
+        </div>
+      </div>
+      <div class="main-content-section">
+        <section class="order-pad">
+          <div class="order-header flex-between">
+            <ul class="tabs flexbox">
+              <li class="tab-item quick-order active" data-target="quick-order">
+                Quick Order
+              </li>
+              <li class="tab-item upload">Upload</li>
+            </ul>
+            <button class="expand-btn">
+              <img
+                src="./assets/images/Dashboard/Email pad_Expand_icon.png"
+                alt=""
+              />
+            </button>
+            <button class="order-pad-collapse-btn hide">
+              <img src="./assets/images/Order Pad/Collapse_icon.png" alt="" />
+            </button>
+          </div>
+          <div class="table-container show">
+            <table class="quick-order-table">
+              <thead>
+                <tr>
+                  <th>Qty</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><input type="number" min="0" /></td>
+                  <td><input type="text" /></td>
+                </tr>
+                <tr>
+                  <td><input type="number" min="0" /></td>
+                  <td><input type="text" /></td>
+                </tr>
+                <tr>
+                  <td><input type="number" min="0" /></td>
+                  <td><input type="text" /></td>
+                </tr>
+                <tr>
+                  <td><input type="number" min="0" /></td>
+                  <td><input type="text" /></td>
+                </tr>
+                <tr>
+                  <td><input type="number" min="0" /></td>
+                  <td><input type="text" /></td>
+                </tr>
+                <tr>
+                  <td><input type="number" min="0" /></td>
+                  <td><input type="text" /></td>
+                </tr>
+                <tr>
+                  <td><input type="number" min="0" /></td>
+                  <td><input type="text" /></td>
+                </tr>
+                <tr>
+                  <td><input type="number" min="0" /></td>
+                  <td><input type="text" /></td>
+                </tr>
+              </tbody>
+            </table>
+            <button class="upload-btn">Upload</button>
+          </div>
+          <div class="upload-section">
+            <button class="select-files-btn">SELECT FILES</button>
+            <input type="file" id="excelInput" accept=".xlsx,.xls" hidden />
+            <p class="files-supported">Files Supported: PDF, XLSX, Image</p>
+            <div class="uploaded-item">
+              <div class="file-info flexbox">
+                <img
+                  src="./assets/images/Create/emil pad_Pdf icon.png"
+                  alt=""
+                  class="file-icon"
+                />
+                <span>Client 123 Proposal.pdf (2.1 MB)</span>
+                <button class="file-delete-btn">
+                  <img
+                    src="./assets/images/Create/delete_icon.png"
+                    alt=""
+                    class="delete-icon"
+                  />
+                </button>
+              </div>
+              <div class="upload-status flexbox">
+                <img
+                  src="./assets/images/Create/Uploaded_icon.png"
+                  alt=""
+                  class="status-icon"
+                />
+                <p>
+                  <span style="color: rgb(1, 158, 1)">Uploaded</span> Client 123
+                  Proposal.pdf
+                </p>
+              </div>
+            </div>
+            <button class="upload-btn">Upload</button>
+          </div>
+          <button class="collapse-btn">
+            <img src="./assets/images/Dashboard/angle.svg" alt="" />
+          </button>
+        </section>
+        <section class="items-table-container">
+          <table class="items-table">
+            <thead>
+              <tr>
+                <th class="checkbox">
+                  <input type="checkbox" id="check-all" />
+                </th>
+                <th>Line No</th>
+                <th class="blue-th">Qty Requested</th>
+                <th>
+                  Requested / <span class="blue-th">Suggested Product</span>
+                </th>
+                <th>Score</th>
+                <th>Available Qty</th>
+                <th>Unit Cost</th>
+                <th class="blue-th">Margin</th>
+                <th class="blue-th">Selling Price</th>
+                <th>Total Cost</th>
+                <th>
+                  <img
+                    src="./assets/images/Create/delete_icon.png"
+                    alt=""
+                    class="del-selected-btn"
+                  />
+                </th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="click-to-add-btn">
+            <img
+              src="./assets/images/Create/click here to add item_icon.png"
+              alt=""
+            />
+            <p>Click here to Add Item</p>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script src="./assets/js/quotes.js" type="module"></script>
+    <script src="./assets/js/newQuote.js" type="module"></script>
+    <script>
+      const goBackBtn = document.querySelector(".go-back-arrow");
+      goBackBtn.addEventListener("click", () => window.history.back());
+    </script>
+    <script src="./assets/js/globalSearch.js" type="module"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+    <script src="./assets/js/newQuotesTable.js" type="module"></script>
+    <script src="./assets/js/addNote.js" type="module"></script>
+    <script
+      src="./assets/js/features/productSourcing.js"
+      type="module"
+    ></script>
+    <script src="./assets/js/features/undoQuote.js" type="module"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+    <script src="./assets/js/features/uploadFile.js" type="module"></script>
+    <script src="./assets/js/features/approveQuote.js" type="module"></script>
+    <script src="./assets/js/features/saveQuote.js" type="module"></script>
+  </body>
+</html>
